@@ -5,3 +5,7 @@ node_modules/
 data/rpc/*
 !data/rpc/.gitkeep
 test-results/
+
+# Solana build artifacts and deployment secrets
+programs/**/target/
+*-keypair.json

@@ -1,6 +1,6 @@
 # FlowWatch
 
-A read-only Solana monitoring demo for a stablecoin off-ramp analyst. It asks: **did separately credited customer deposits come from wallets recently funded by one upstream wallet?** Public transfers provide evidence; private operator records explicitly supply fictional customer references. Findings are observations for review, not claims of common ownership, criminal intent, or the origin of particular deposited funds.
+A Solana monitoring demo for a stablecoin off-ramp analyst. It asks: **did separately credited customer deposits come from wallets recently funded by one upstream wallet?** Public transfers provide evidence; private operator records explicitly supply fictional customer references. Findings are observations for review, not claims of common ownership, criminal intent, or the origin of particular deposited funds.
 
 ## Clean checkout → working demo
 
@@ -16,7 +16,7 @@ npm run orca:import -- --discover
 npm run dev
 ```
 
-Open **http://127.0.0.1:3000**. If the optional public RPC import fails, continue to `npm run dev`: the genuine page remains visibly pending and reports import errors. Do not substitute a synthetic signature. Public RPC can rate-limit or lack historical transactions; set `SOLANA_RPC_URL` to another mainnet RPC if needed. No subscription, custody, wallet connection, signing key, or custom program is required.
+Open **http://127.0.0.1:3000**. If the optional public RPC import fails, continue to `npm run dev`: the genuine page remains visibly pending and reports import errors. Do not substitute a synthetic signature. Public RPC can rate-limit or lack historical transactions; set `SOLANA_RPC_URL` to another mainnet RPC if needed. Monitoring requires no subscription, custody, wallet connection, signing key, or custom program. Optional evidence receipts add an explicit wallet-signed devnet action; see [receipt build, test and deployment instructions](docs/RECEIPTS.md).
 
 The initial A replay starts with zero cases. Select B and press **Replay scenario B** to open and update its case. Select C for payroll context and D for the shared-pool control. `npm run seed` is an alternative that materializes **all four** scenarios; it can be safely repeated. Scenarios are separate datasets, with separate inbox views and totals.
 
@@ -110,3 +110,7 @@ docs/               demo script and execution verification
 ```
 
 See [the 90-second demo script](docs/DEMO.md).
+
+## Optional evidence receipts
+
+Case details and genuine evidence now offer a public snapshot download and optional devnet receipt. The program stores a publisher-scoped SHA-256 digest, evidence kind and slot. Customer references and review decisions stay offchain. A matching receipt proves the recorded fingerprint, not the truth of its contents. The program is implemented but deployment remains pending; follow [RECEIPTS.md](docs/RECEIPTS.md) before entering its Program Id in the submission form.

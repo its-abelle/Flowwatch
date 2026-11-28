@@ -30,3 +30,14 @@ PG_SINGLE_DATA=/tmp/flowwatch-pg npm run test:integration
 ```
 
 `PG_BINARY` can select another PostgreSQL binary. The adapter in `tests/single-user.ts` is test-only. Do not run a server and single-user mode on the same data directory simultaneously. Normal judges should use Docker Compose and `npm run test:integration`.
+
+## Receipt extension — November 28, 2026
+
+- Added a native Rust receipt program, explicit public snapshot export, Wallet Standard signing flow, devnet-only preparation and finalized-account verification. No deployment has been performed.
+- `npm ci --offline --ignore-scripts --no-audit --no-fund` installed 112 packages from cache using the updated lockfile. Install lifecycle scripts were skipped in this restricted session.
+- `npm test`: 13 passed. `npm run test:receipts`: 9 passed (including mocked RPC transaction construction and verification; these are not live chain tests).
+- `npm run typecheck` and `npm run build`: passed.
+- `PG_SINGLE_DATA=/tmp/flowwatch-regression-cbz1Tf npm run test:integration`: 21 passed against genuine PostgreSQL in single-user mode. This exercises the schema and detector without a network socket.
+- `npm run test:browser`: web server could not start in this sandbox. Browser wallet signing and actual receipt publication remain unverified here.
+- `cargo build-sbf --manifest-path programs/flowwatch-receipt/Cargo.toml --offline` and offline Rust tests stopped at the missing cached `console_error_panic_hook` dependency. The online `cargo test` retry failed resolving `index.crates.io`. Rust compilation, program tests and local-validator acceptance tests remain pending. This does not establish a working deployed program yet.
+- See [RECEIPTS.md](RECEIPTS.md) for the exact network-enabled build, local-validator test and devnet deployment sequence. Retain the generated Cargo.lock after dependency resolution and use the actual deployment Program Id in the submission.
