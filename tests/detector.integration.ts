@@ -34,7 +34,7 @@ function data(key: Scenario = 'B'): Fixture {
   return f;
 }
 async function stats(f: Fixture) {
-  return (await pool.query(`SELECT c.id,c.priority,c.status,c.decision_reason,COUNT(DISTINCT l.customer)::int customers,COUNT(l.deposit_id)::int deposits,SUM(t.amount)::text amount
+  return (await pool.query(`SELECT c.id,c.priority,c.source_role,c.context,c.status,c.decision_reason,COUNT(DISTINCT l.customer)::int customers,COUNT(l.deposit_id)::int deposits,SUM(t.amount)::text amount
     FROM cases c JOIN case_links l ON l.case_id=c.id JOIN transfers t ON (t.operator,t.network,t.dataset,t.id)=(c.operator,c.network,c.dataset,l.deposit_id)
     WHERE c.dataset=$1 GROUP BY c.id`, [f.scope.dataset])).rows;
 }
@@ -45,12 +45,12 @@ test('B: opens at customer three, updates to six, exactly 4,800 and one opening 
   const f = data(); const initial = structuredClone(f); initial.transfers = initial.transfers.filter(t => t.signature.includes('funding') || Number(t.signature.split('-').at(-1)) <= 2); initial.credits = initial.credits.slice(0,2);
   await replayFixture(initial); assert.equal((await stats(f)).length,0);
   initial.transfers.push(f.transfers.find(t => t.signature.endsWith('deposit-3'))!); initial.credits.push(f.credits[2]);
-  await replayFixture(initial); const opened = (await stats(f))[0]; assert.equal(opened.customers,3); assert.equal(opened.amount,'2400000000');
+  await replayFixture(initial); const opened = (await stats(f))[0]; assert.equal(opened.source_role, null); assert.equal(opened.context, 'No independently verified source context.'); assert.equal(opened.customers,3); assert.equal(opened.amount,'2400000000');
   await replayFixture(f); const rows = await stats(f); assert.equal(rows.length,1); assert.equal(rows[0].id,opened.id); assert.equal(rows[0].customers,6); assert.equal(rows[0].deposits,6); assert.equal(rows[0].amount,'4800000000');
   const n = await pool.query('SELECT payload FROM notifications WHERE case_id=$1',[opened.id]); assert.equal(n.rows.length,1); assert.equal(n.rows[0].payload.customerCount,3); assert.equal(n.rows[0].payload.amountBaseUnits,'2400000000'); assert(!JSON.stringify(n.rows[0].payload).includes('customer-B'));
 });
 test('C: independently labeled payroll retains all evidence and lowers priority', async () => {
-  const f = data('C'); await replayFixture(f); const rows = await stats(f); assert.equal(rows.length,1); assert.equal(rows[0].priority,'lower'); assert.equal(rows[0].deposits,6);
+  const f = data('C'); await replayFixture(f); const rows = await stats(f); assert.equal(rows.length,1); assert.equal(rows[0].source_role,'payroll'); assert.equal(rows[0].priority,'lower'); assert.equal(rows[0].deposits,6);
 });
 test('D: shared vault is excluded, with six visible exclusion reasons', async () => {
   const f = data('D'), result = await replayFixture(f); assert.equal((await stats(f)).length,0); assert.equal(result?.exclusions.length,6); assert(result?.exclusions.every(e => e.role === 'vault' && e.reason.includes('Orca')));
@@ -115,4 +115,16 @@ test('scope prevents cross-dataset, operator, network and exact-mint joins', asy
       await db.query('BEGIN'); const r = await detect(db,other,'2026-01-15T14:00:00Z'); assert.equal(r.cases.length,0); await db.query('ROLLBACK');
     } finally { db.release(); }
   }
+});
+
+test('later ingestion refreshes the selected funding record for an existing link', async () => {
+  const f = data();
+  await replayFixture(f);
+  const newer = { ...f.transfers[0], innerIndex: 20, eventTime: '2026-01-14T23:00:00Z' };
+  f.transfers.push(newer);
+  await replayFixture(f);
+  const [c] = await stats(f);
+  assert.equal(c.deposits, 6);
+  const result = await pool.query('SELECT funding_id FROM case_links WHERE case_id=$1 AND deposit_id=$2', [c.id, f.credits[0].transferId]);
+  assert.equal(result.rows[0].funding_id, transferId(newer));
 });

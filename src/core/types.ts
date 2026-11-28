@@ -14,8 +14,8 @@ export type Fixture = { scope: Scope; title: string; description: string; transf
 export function transferId(t: Pick<Transfer, 'network' | 'signature' | 'outerIndex' | 'innerIndex'>): string {
   return `${t.network}:${t.signature}:${t.outerIndex}:${t.innerIndex ?? -1}`;
 }
-export function roleEffect(role: Role): 'exclude' | 'lower' | 'retain' {
-  return ['pool', 'vault', 'router'].includes(role) ? 'exclude' : role === 'payroll' ? 'lower' : 'retain';
+export function roleEffect(role: Role | null): 'exclude' | 'lower' | 'retain' {
+  return role === 'pool' || role === 'vault' || role === 'router' ? 'exclude' : role === 'payroll' ? 'lower' : 'retain';
 }
 export function amount(value: string, decimals = 6): string {
   const n = BigInt(value), scale = 10n ** BigInt(decimals);

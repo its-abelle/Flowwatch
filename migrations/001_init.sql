@@ -42,3 +42,5 @@ CREATE TABLE IF NOT EXISTS rpc_evidence (
  signature text PRIMARY KEY, network text NOT NULL CHECK(network='mainnet-beta'), retrieved_at timestamptz NOT NULL,
  endpoint text NOT NULL, raw_response text NOT NULL, analysis jsonb NOT NULL
 );
+
+ALTER TABLE cases ADD COLUMN IF NOT EXISTS source_role text CHECK (source_role IN ('wallet','payroll'));

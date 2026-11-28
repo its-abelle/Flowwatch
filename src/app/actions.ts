@@ -19,7 +19,7 @@ export async function reviewAction(form: FormData) {
   const id = String(form.get('id')), decision = String(form.get('decision')), reason = String(form.get('reason') ?? '').trim();
   if (!['dismissed','escalated'].includes(decision)) throw new Error('Unknown review decision');
   if (decision === 'dismissed' && (!reason || reason.length > 1000)) redirect(`/cases/${encodeURIComponent(id)}?error=Provide+a+dismissal+reason+(1–1000+characters)`);
-  await pool.query(`UPDATE cases SET status=$2,decision_reason=$3,reviewed_at=now() WHERE id=$1`, [id,decision,reason || 'Escalated for analyst review.']);
+  await pool.query(`UPDATE cases SET status=$2,decision_reason=$3,reviewed_at=now() WHERE id=$1 AND operator='demo-offramp' AND network='synthetic'`, [id,decision,reason || 'Escalated for analyst review.']);
   revalidatePath('/'); revalidatePath(`/cases/${id}`); redirect(`/cases/${id}`);
 }
 export async function orcaAction(form: FormData) {
