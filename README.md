@@ -43,9 +43,11 @@ The initial A replay starts with zero cases. Select B and press **Replay scenari
 
 Both CLI and Next.js load `.env`. Database credentials in `.env.example` are local demo defaults, not secrets. Tests use isolated, random operator scopes and clean their own records. Browser tests use the visible synthetic B/D workspaces and leave B dismissed with an explicit test reason. No code sends Telegram or other external messages.
 
-PostgreSQL is exposed only at `127.0.0.1:5433`; the container still uses port 5432 internally. This avoids conflicting with an existing local PostgreSQL server. To use a different host port, change both `FLOWWATCH_POSTGRES_PORT` and the port in `DATABASE_URL` in `.env`.
+By default, Compose exposes PostgreSQL at `127.0.0.1:5433`; the container still uses port 5432 internally. This avoids conflicting with an existing local PostgreSQL server. To use a different host port, change both `FLOWWATCH_POSTGRES_PORT` and the port in `DATABASE_URL` in `.env`.
 
 If you already copied an older `.env`, update its database URL to `postgresql://flowwatch:flowwatch@127.0.0.1:5433/flowwatch` and add `FLOWWATCH_POSTGRES_PORT=5433` before restarting Compose. Preserve any custom RPC URL or other settings. `docker compose up -d --wait` recreates the container when its port mapping changes and preserves the database volume.
+
+If that port is also occupied, choose another host port (this checkout uses 55432) and update both settings in your local `.env`. Run `docker compose up -d --wait && npm run db:migrate` so migrations run only after the FlowWatch container is healthy. A password failure after a port-binding error can mean the CLI connected to the unrelated PostgreSQL instance already listening there. Do not delete the database volume or reset another server's credentials to resolve a port conflict.
 
 ## Detection and persistence
 
@@ -78,7 +80,13 @@ The importer checks mainnet genesis, finalized status, successful execution, req
 
 Each import saves the unmodified `getTransaction` response under `data/rpc/SIGNATURE-RETRIEVAL_TIME.json`, with a separate `.metadata.json` containing signature, cluster, endpoint, retrieval time, commitment, and status evidence. The original response and parsed analysis are also persisted in PostgreSQL. Refreshes preserve prior files while updating the latest database cache. The dashboard labels cached genuine records separately from a just-completed live fetch and links to that exact transaction in Solana Explorer on mainnet-beta. Raw public responses are inspectable locally. Do not commit RPC URLs containing credentials.
 
-**Current genuine verification status: pending.** This execution environment cannot resolve the public RPC host; no mainnet transaction signature has been verified or fabricated. See [verification notes](docs/VERIFICATION.md). The integration is implemented, but a network-enabled import is required to finish this milestone.
+The external review reported a finalized `swap_v2` at slot 474885305 after correcting the mainnet genesis hash. To verify and archive the same transaction in your workspace, run:
+
+```bash
+npm run orca:import -- 2nMPt8wK84cL8uyBHpjqP1PntK16pv1MeD3zu7ojWAGNZ6nYmCC2NfT2veqyzSDgFEa3BAfne4NTjqQVjMmNmay9
+```
+
+The genuine page shows evidence after a successful local import. [Explorer transaction](https://explorer.solana.com/tx/2nMPt8wK84cL8uyBHpjqP1PntK16pv1MeD3zu7ojWAGNZ6nYmCC2NfT2veqyzSDgFEa3BAfne4NTjqQVjMmNmay9?cluster=mainnet-beta)
 
 ## Assumptions and coverage limits
 
