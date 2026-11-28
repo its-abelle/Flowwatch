@@ -1,0 +1,36 @@
+{
+  "name": "flowwatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1",
+    "db:migrate": "node --import tsx src/cli.ts migrate",
+    "seed": "node --import tsx src/cli.ts seed",
+    "replay": "node --import tsx src/cli.ts replay",
+    "orca:import": "node --import tsx src/cli.ts orca",
+    "test": "node --import tsx tests/core.test.ts",
+    "test:integration": "node --import tsx tests/detector.integration.ts",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "bs58": "6.0.0",
+    "dotenv": "17.4.2",
+    "next": "16.3.2",
+    "pg": "8.23.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "tsx": "4.23.12",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.62.1"
+  }
+}

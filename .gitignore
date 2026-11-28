@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env
+*.tsbuildinfo
+data/rpc/*
+!data/rpc/.gitkeep
+test-results/
