@@ -22,24 +22,24 @@ The initial A replay starts with zero cases. Select B and press **Replay scenari
 
 ## Commands
 
-| Task | Command |
-| --- | --- |
-| Install pinned dependencies | `npm ci` |
-| Local PostgreSQL | `docker compose up -d --wait` |
-| Apply idempotent schema migration | `npm run db:migrate` |
-| Seed all four synthetic scenarios | `npm run seed` |
-| Development (localhost only) | `npm run dev` |
-| Replay selected scenario | `npm run replay -- B` (also A, C, D) |
-| Discover and import an Orca swap | `npm run orca:import -- --discover` |
-| Import or refresh a known public signature | `npm run orca:import -- SIGNATURE` |
-| Parser, identity, role, and amount tests | `npm test` |
-| Real PostgreSQL detector acceptance tests | `npm run test:integration` |
-| Type checking | `npm run typecheck` |
-| Production build | `npm run build` |
-| Production server (localhost only) | `npm start` |
-| Install browser for E2E | `npx playwright install chromium` |
-| Browser acceptance flow (after migration/build) | `npm run test:browser` |
-| Stop database, preserving its volume | `docker compose down` |
+| Task                                            | Command                              |
+| ----------------------------------------------- | ------------------------------------ |
+| Install pinned dependencies                     | `npm ci`                             |
+| Local PostgreSQL                                | `docker compose up -d --wait`        |
+| Apply idempotent schema migration               | `npm run db:migrate`                 |
+| Seed all four synthetic scenarios               | `npm run seed`                       |
+| Development (localhost only)                    | `npm run dev`                        |
+| Replay selected scenario                        | `npm run replay -- B` (also A, C, D) |
+| Discover and import an Orca swap                | `npm run orca:import -- --discover`  |
+| Import or refresh a known public signature      | `npm run orca:import -- SIGNATURE`   |
+| Parser, identity, role, and amount tests        | `npm test`                           |
+| Real PostgreSQL detector acceptance tests       | `npm run test:integration`           |
+| Type checking                                   | `npm run typecheck`                  |
+| Production build                                | `npm run build`                      |
+| Production server (localhost only)              | `npm start`                          |
+| Install browser for E2E                         | `npx playwright install chromium`    |
+| Browser acceptance flow (after migration/build) | `npm run test:browser`               |
+| Stop database, preserving its volume            | `docker compose down`                |
 
 Both CLI and Next.js load `.env`. Database credentials in `.env.example` are local demo defaults, not secrets. Tests use isolated, random operator scopes and clean their own records. Browser tests use the visible synthetic B/D workspaces and leave B dismissed with an explicit test reason. No code sends Telegram or other external messages.
 
@@ -61,12 +61,12 @@ The first threshold crossing opens a case and one transactional local alert prev
 
 Known pool, vault, and router roles exclude a source; the exclusion and its source are retained. Verified payroll retains the finding and lowers priority. This is the same shared `roleEffect` policy for synthetic sourced labels and genuine Orca instruction roles. In scenario D the addresses and swap topology are explicitly fictional: the genuine swap demonstrates the role decoder, and never supplies transfers or real trader addresses to the synthetic detector.
 
-| Scenario | Expected result |
-| --- | --- |
-| A: one 10,000 demo USDC deposit | 0 cases; missing upstream history shown as insufficient coverage |
-| B: six wallets, six fictional customers, 800 each | 1 case; opens at customer 3; updates to 6 deposits / 4,800; 1 opening alert |
-| C: same topology, independently attested fictional payroll source | 1 lower-priority case; all evidence retained |
-| D: six swap recipients sharing a sourced pool vault | 0 wallet-funder cases; 6 exclusion reasons |
+| Scenario                                                          | Expected result                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A: one 10,000 demo USDC deposit                                   | 0 cases; missing upstream history shown as insufficient coverage            |
+| B: six wallets, six fictional customers, 800 each                 | 1 case; opens at customer 3; updates to 6 deposits / 4,800; 1 opening alert |
+| C: same topology, independently attested fictional payroll source | 1 lower-priority case; all evidence retained                                |
+| D: six swap recipients sharing a sourced pool vault               | 0 wallet-funder cases; 6 exclusion reasons                                  |
 
 ## Genuine Solana evidence
 

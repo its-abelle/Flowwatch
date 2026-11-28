@@ -1,3 +1,6 @@
-import type { NextConfig } from 'next';
-const config: NextConfig = { poweredByHeader: false, experimental: { cpus: 2, useTypeScriptCli: false } };
+import type { NextConfig } from "next";
+const config: NextConfig = {
+  poweredByHeader: false,
+  experimental: { cpus: 2, useTypeScriptCli: false },
+};
 export default config;

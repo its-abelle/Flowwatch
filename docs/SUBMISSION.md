@@ -20,14 +20,14 @@ FlowWatch keeps customer references and review decisions offchain. Shared fundin
 
 The choices below describe product fit based on the supplied submission form. The authenticated dashboard's detailed eligibility rules were unavailable to the browsing tool. Confirm track limits and the program-address requirement with the organizers before submission.
 
-| Field | Suggested entry or decision |
-| --- | --- |
-| Partner track | Best DeFi App on Solana is the closest product fit. Best App Overall on Solana is also relevant if multiple entries are permitted. |
-| Category | Choose Security or Infrastructure if available. Otherwise DeFi is the closest visible domain. The screenshot does not show the dropdown options. |
-| NoahAI | Answer based on actual use. The implementation in this conversation used Codex. Select No unless you also used NoahAI. |
-| Build timing | Choose the option matching the actual start date and hackathon work. The source was scaffolded during this conversation on November 28, 2026. |
+| Field           | Suggested entry or decision                                                                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Partner track   | Best DeFi App on Solana is the closest product fit. Best App Overall on Solana is also relevant if multiple entries are permitted.                                                                    |
+| Category        | Choose Security or Infrastructure if available. Otherwise DeFi is the closest visible domain. The screenshot does not show the dropdown options.                                                      |
+| NoahAI          | Answer based on actual use. The implementation in this conversation used Codex. Select No unless you also used NoahAI.                                                                                |
+| Build timing    | Choose the option matching the actual start date and hackathon work. The source was scaffolded during this conversation on November 28, 2026.                                                         |
 | Program address | Enter the Program Id from your successful FlowWatch receipt-program devnet deployment. Deployment is pending; follow [RECEIPTS.md](RECEIPTS.md). Do not submit Orca’s address or your wallet address. |
-| Local hub | Select the hub you actually attended. The field is optional. |
+| Local hub       | Select the hub you actually attended. The field is optional.                                                                                                                                          |
 
 The current application uses deterministic detection and a Node worker. An agentic entry would need a shipped autonomous investigation workflow with observable tool use and evidence validation. The Seeker track would need a Solana Mobile implementation. Firecrawl, ElevenLabs, Pollar, Byte, and Supabase tracks require their respective shipped integrations. PostgreSQL alone does not establish a Supabase integration.
 
