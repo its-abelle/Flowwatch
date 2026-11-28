@@ -18,19 +18,20 @@
     "test:receipts": "node --import tsx tests/receipts.test.ts",
     "test:receipt-validator": "node --import tsx tests/receipt-validator.ts",
     "program:build": "cargo build-sbf --manifest-path programs/flowwatch-receipt/Cargo.toml",
-    "program:test": "cargo test --manifest-path programs/flowwatch-receipt/Cargo.toml"
+    "program:test": "cargo test --manifest-path programs/flowwatch-receipt/Cargo.toml",
+    "fmt": "prettier --write ."
   },
   "dependencies": {
+    "@solana/wallet-standard-features": "1.3.0",
+    "@solana/web3.js": "1.98.4",
+    "@wallet-standard/app": "1.1.0",
+    "@wallet-standard/features": "1.1.0",
     "bs58": "6.0.0",
     "dotenv": "17.4.2",
     "next": "16.4.6",
     "pg": "8.23.0",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "@solana/web3.js": "1.98.4",
-    "@wallet-standard/app": "1.1.0",
-    "@solana/wallet-standard-features": "1.3.0",
-    "@wallet-standard/features": "1.1.0"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
@@ -38,6 +39,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
+    "prettier": "3.10.1",
     "tsx": "4.23.12",
     "typescript": "5.9.3"
   }
