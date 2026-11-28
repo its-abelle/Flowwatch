@@ -43,6 +43,10 @@ The initial A replay starts with zero cases. Select B and press **Replay scenari
 
 Both CLI and Next.js load `.env`. Database credentials in `.env.example` are local demo defaults, not secrets. Tests use isolated, random operator scopes and clean their own records. Browser tests use the visible synthetic B/D workspaces and leave B dismissed with an explicit test reason. No code sends Telegram or other external messages.
 
+PostgreSQL is exposed only at `127.0.0.1:5433`; the container still uses port 5432 internally. This avoids conflicting with an existing local PostgreSQL server. To use a different host port, change both `FLOWWATCH_POSTGRES_PORT` and the port in `DATABASE_URL` in `.env`.
+
+If you already copied an older `.env`, update its database URL to `postgresql://flowwatch:flowwatch@127.0.0.1:5433/flowwatch` and add `FLOWWATCH_POSTGRES_PORT=5433` before restarting Compose. Preserve any custom RPC URL or other settings. `docker compose up -d --wait` recreates the container when its port mapping changes and preserves the database volume.
+
 ## Detection and persistence
 
 The authoritative SQL join is in `src/server/detector.ts`; the Node CLI and dashboard replay action use the same worker implementation. Scope is the exact **operator + network + dataset + mint**. The USDC mint is `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`; synthetic records are on the `synthetic` network and still explicitly describe demo USDC.
