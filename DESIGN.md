@@ -1,3 +1,5 @@
 # FlowWatch interface
 
 An analyst and judge review evidence on a bright projected screen in a busy hackathon room. Use a white workspace, dark readable text, restrained olive actions, and blue genuine-evidence labels. System sans typography, tabular amounts, full-width evidence tables, and simple navigation keep attention on the review task. Synthetic data always carries an explicit label. State changes have text as well as color.
+
+The analyst workspace now uses a charcoal olive navigation rail and a white evidence surface on a pale neutral canvas. Persistent navigation distinguishes the case inbox from public mainnet evidence. Scenario controls occupy one compact panel. Case status and source classification remain textual. Selected graph deposits use an olive border and pressed state, with their two transfer records directly below. The layout collapses to a top navigation on small screens. Print mode retains the finding and full evidence table. Pending form actions communicate progress and prevent duplicate submissions.
