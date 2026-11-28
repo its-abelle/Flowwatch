@@ -80,3 +80,22 @@ test('missing or contradictory mint metadata stays unresolved', () => {
   const t = parserTransaction(); t.meta!.postTokenBalances[1].mint = 'wrong-mint';
   assert.equal(analyzeOrca(t,'synthetic-parser-fixture').swaps[0].attribution,'unresolved');
 });
+
+test('Orca import accepts the full mainnet genesis hash and rejects its prefix', async t => {
+  const { importOrca } = await import('../src/server/orca-import');
+  const signature = '2nMPt8wK84cL8uyBHpjqP1PntK16pv1MeD3zu7ojWAGNZ6nYmCC2NfT2veqyzSDgFEa3BAfne4NTjqQVjMmNmay9';
+  const mainnet = '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d';
+  let hash = mainnet;
+  const methods: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    const { method } = JSON.parse(String(init.body));
+    methods.push(method);
+    const result = method === 'getGenesisHash' ? hash : { value: [null] };
+    return Response.json({ jsonrpc: '2.0', id: 1, result });
+  });
+  await assert.rejects(importOrca(signature), /not a successful finalized transaction/);
+  assert.deepEqual(methods.splice(0), ['getGenesisHash', 'getSignatureStatuses']);
+  hash = mainnet.slice(0, 32);
+  await assert.rejects(importOrca(signature), /not Solana mainnet-beta/);
+  assert.deepEqual(methods, ['getGenesisHash']);
+});

@@ -16,7 +16,7 @@ export async function rpc(method: string, params: unknown[]) {
 export async function importOrca(signature: string) {
   if (!/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(signature)) throw new Error('Expected a genuine base58 transaction signature');
   const genesis = await rpc('getGenesisHash', []);
-  if (genesis.body.result !== '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp') throw new Error('RPC endpoint is not Solana mainnet-beta');
+  if (genesis.body.result !== '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d') throw new Error('RPC endpoint is not Solana mainnet-beta');
   const status = await rpc('getSignatureStatuses', [[signature], { searchTransactionHistory: true }]);
   if (status.body.result?.value?.[0]?.confirmationStatus !== 'finalized' || status.body.result.value[0].err !== null) throw new Error('Signature is not a successful finalized transaction');
   const result = await rpc('getTransaction', [signature, { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 0 }]);
